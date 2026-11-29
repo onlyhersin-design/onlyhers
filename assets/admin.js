@@ -55,16 +55,13 @@
     }
   }
   function productOrder(a,b){
-    const aFeatured=String(a.product_code||"").toUpperCase()==="DTG01";
-    const bFeatured=String(b.product_code||"").toUpperCase()==="DTG01";
-    if(aFeatured!==bFeatured)return aFeatured?-1:1;
     return Number(b.homepage_order||0)-Number(a.homepage_order||0) || String(b.created_at||"").localeCompare(String(a.created_at||""));
   }
   async function moveProduct(id,direction){
     const ordered=[...products].sort(productOrder);
     const index=ordered.findIndex(item=>String(item.id)===String(id));
     const next=index+(direction==="up"?-1:1);
-    if(index<1||next<1||next>=ordered.length)return;
+    if(index<0||next<0||next>=ordered.length)return;
     const moving=ordered.splice(index,1)[0];
     ordered.splice(next,0,moving);
     const controls=$("catalogue-list").querySelectorAll("[data-move]");
@@ -85,10 +82,9 @@
     $("catalogue-list").innerHTML=items.length?items.map((item,index)=>{
       const id=item.id;
       const isProduct=activeTab==="products";
-      const featured=isProduct&&String(item.product_code||"").toUpperCase()==="DTG01";
-      const position=featured?" · Featured first":(isProduct?" · Homepage #"+(index+1):"");
+      const position=isProduct?" · Homepage #"+(index+1):"";
       const orderControls=isProduct
-        ? '<button type="button" class="small-button" data-move="up" data-id="'+esc(id)+'" aria-label="Move '+esc(item.name)+' up" title="Move up" '+(featured||index===1?'disabled':'')+'>↑</button><button type="button" class="small-button" data-move="down" data-id="'+esc(id)+'" aria-label="Move '+esc(item.name)+' down" title="Move down" '+(index===items.length-1?'disabled':'')+'>↓</button>'
+        ? '<button type="button" class="small-button" data-move="up" data-id="'+esc(id)+'" aria-label="Move '+esc(item.name)+' up" title="Move up" '+(index===0?'disabled':'')+'>↑</button><button type="button" class="small-button" data-move="down" data-id="'+esc(id)+'" aria-label="Move '+esc(item.name)+' down" title="Move down" '+(index===items.length-1?'disabled':'')+'>↓</button>'
         : "";
       return '<div class="admin-row"><div><strong>'+esc(item.name)+'</strong><small>'+esc(isProduct?(item.product_code||item.category||"Product"):(item.fabric_code||item.material||"Fabric"))+' · '+money(item.price)+(activeTab==="fabrics"?' / metre':'')+' · '+(item.is_available?"Available":"Out of stock")+position+'</small></div><div class="row-actions">'+orderControls+'<button class="small-button" data-edit="'+esc(id)+'">Edit</button><button class="small-button danger" data-delete="'+esc(id)+'">Delete</button></div></div>';
     }).join(""):'<div class="empty-state">No '+activeTab+' added yet. Use the form above to add your first one.</div>';
