@@ -21,10 +21,6 @@ export async function onRequestPost({request,env}) {
     if(existingIds.length!==submittedIds.length||existingIds.some((id,index)=>id!==submittedIds[index]))
       return adminJson({error:"The catalogue changed. Refresh the page and try again."},409);
 
-    const featured=rows.find(row=>String(row.product_code||"").toUpperCase()==="DTG01");
-    if(featured&&ids[0]!==Number(featured.id))
-      return adminJson({error:"The Dual Tone Green Dress stays featured at the top."},400);
-
     const base=Date.now()*1000;
     const updates=ids.map((id,index)=>
       env.DB.prepare("UPDATE products SET homepage_order=? WHERE id=?").bind(base-index,id)
