@@ -23,6 +23,7 @@
   onlyhers_designs:{title:"onlyhers Designs",description:"Explore original women's dresses, tops and co-ord sets thoughtfully designed by onlyhers."},
   customisations:{title:"Customisations",description:"Discover women's clothing designs that can be personalised to suit your style and preferences."},
   recreations:{title:"Recreations",description:"Explore inspiration-led women's fashion and recreated styles with an onlyhers touch."},
+  fabrics:{title:"Fabrics",description:"Shop selected dress fabrics by the metre for your own clothing and creative projects.",canonical:"https://onlyhers.in/fabrics"},
   all:{title:"Shop All Collection",description:"Browse all original onlyhers designs, customisations, recreations and selected fabrics in one place."}
  };
  const selected=pages[key];
@@ -31,7 +32,7 @@
   if(robots)robots.content="noindex, follow";
   return;
  }
- const canonical=location.origin+"/collection-items"+(key==="all"?"":"?section="+encodeURIComponent(key));
+ const canonical=selected.canonical||location.origin+"/collection-items"+(key==="all"?"":"?section="+encodeURIComponent(key));
  document.title=selected.title+" | onlyhers";
  const set=(selector,value,attribute="content")=>{const el=document.querySelector(selector);if(el)el.setAttribute(attribute,value);};
  set('meta[name="description"]',selected.description);
