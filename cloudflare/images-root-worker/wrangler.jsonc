@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
+  "name": "onlyhers-images-root",
+  "main": "images-root-worker.js",
+  "compatibility_date": "2025-01-01",
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "images.onlyhers.in/",
+      "zone_name": "onlyhers.in"
+    }
+  ]
+}
